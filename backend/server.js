@@ -4,10 +4,8 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const scrapeTopStories = require('./scraper/scraper');
-
 const authRoutes = require('./routes/auth');
 const storyRoutes = require('./routes/stories');
-
 const app = express();
 
 app.use(cors({
@@ -16,6 +14,7 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
+
 app.use(express.json());
 
 // Serve frontend build in production
@@ -23,10 +22,11 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname, '../frontend/dist')));
 }
 
-app.use('/api/auth', authRoutes);
-app.use('/api/stories', storyRoutes);
+// ✅ ROUTES - NO /api PREFIX
+app.use('/auth', authRoutes);           // /auth/login, /auth/register
+app.use('/stories', storyRoutes);       // /stories, /stories/bookmarks, etc.
 
-app.post('/api/scrape', async (req, res) => {
+app.post('/scrape', async (req, res) => {
   try {
     const stories = await scrapeTopStories();
     res.json({ message: 'Scraping completed', count: stories.length });
@@ -43,7 +43,6 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const PORT = process.env.PORT || 5000;
-
 connectDB().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);

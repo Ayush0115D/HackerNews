@@ -40,10 +40,8 @@ const Login = () => {
           <h1 className="auth-title">Welcome back</h1>
           <p className="auth-subtitle">Sign in to your account</p>
         </div>
-
         <form onSubmit={handleSubmit} className="auth-form">
           {error && <div className="error-message">{error}</div>}
-
           <div className="form-group">
             <label htmlFor="email">Email</label>
             <input
@@ -56,7 +54,6 @@ const Login = () => {
               autoFocus
             />
           </div>
-
           <div className="form-group">
             <label htmlFor="password">Password</label>
             <input
@@ -68,12 +65,10 @@ const Login = () => {
               required
             />
           </div>
-
           <button type="submit" className="btn-primary" disabled={loading}>
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-
         <p className="auth-footer">
           Don't have an account? <Link to="/register">Create one</Link>
         </p>

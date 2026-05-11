@@ -21,10 +21,18 @@ const Home = () => {
     setLoading(true);
     try {
       const { data } = await api.get(`/stories?page=${page}&limit=10`);
-      setStories(data.stories);
-      setPagination(data.pagination);
+      console.log('API Response:', data);
+      
+      // Handle different response structures from backend
+      const storiesArray = data.stories || data.data || [];
+      const paginationData = data.pagination || { page: 1, pages: 1, total: 0, limit: 10 };
+      
+      setStories(Array.isArray(storiesArray) ? storiesArray : []);
+      setPagination(paginationData);
     } catch (err) {
+      console.error('Error fetching stories:', err);
       showToast('Failed to load stories');
+      setStories([]);
     } finally {
       setLoading(false);
     }
@@ -34,8 +42,10 @@ const Home = () => {
     if (!user) return;
     try {
       const { data } = await api.get('/stories/bookmarks');
-      setBookmarkedIds(new Set(data.bookmarks.map((b) => b._id)));
+      const bookmarkArray = data.bookmarks || data.data || [];
+      setBookmarkedIds(new Set((Array.isArray(bookmarkArray) ? bookmarkArray : []).map((b) => b._id)));
     } catch {
+      console.error('Error fetching bookmarks');
       setBookmarkedIds(new Set());
     }
   }, [user]);
@@ -67,6 +77,7 @@ const Home = () => {
         showToast('Bookmark removed');
       }
     } catch (err) {
+      console.error('Bookmark error:', err);
       showToast('Please login to bookmark stories');
     }
   };
@@ -78,6 +89,7 @@ const Home = () => {
       setStories((prev) => prev.filter((s) => s._id !== storyId));
       showToast('Story deleted');
     } catch (err) {
+      console.error('Delete error:', err);
       showToast('Failed to delete story');
     }
   };
@@ -89,6 +101,7 @@ const Home = () => {
       showToast('Scraping completed!');
       fetchStories(1);
     } catch (err) {
+      console.error('Scrape error:', err);
       showToast('Failed to scrape stories');
       setLoading(false);
     }
@@ -102,6 +115,7 @@ const Home = () => {
       setPagination({ page: 1, pages: 1, total: 0, limit: 10 });
       showToast('All stories deleted');
     } catch (err) {
+      console.error('Delete all error:', err);
       showToast('Failed to delete stories');
     }
   };
@@ -125,7 +139,7 @@ const Home = () => {
               </svg>
               Scrape Stories
             </button>
-            {user && stories.length > 0 && (
+            {user && Array.isArray(stories) && stories.length > 0 && (
               <button onClick={handleDeleteAll} className="btn-delete-all">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="3 6 5 6 21 6" />
@@ -142,7 +156,7 @@ const Home = () => {
             <div className="spinner" />
             <p>Loading stories...</p>
           </div>
-        ) : stories.length === 0 ? (
+        ) : !Array.isArray(stories) || stories.length === 0 ? (
           <div className="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
@@ -151,7 +165,7 @@ const Home = () => {
           </div>
         ) : (
           <>
-            {stories.map((story) => (
+            {Array.isArray(stories) && stories.map((story) => (
               <StoryCard
                 key={story._id}
                 story={story}

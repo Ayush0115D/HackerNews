@@ -85,35 +85,33 @@ const Bookmarks = () => {
             </button>
           )}
         </div>
-
-      {loading ? (
-        <div className="loading">
-          <div className="spinner" />
-          <p>Loading bookmarks...</p>
-        </div>
-      ) : bookmarks.length === 0 ? (
-        <div className="empty-state">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
-          </svg>
-          <p>No bookmarks yet.</p>
-          <p style={{ marginTop: 8, fontSize: 13, color: '#999' }}>
-            Browse stories and click "Save" to bookmark them.
-          </p>
-        </div>
-      ) : (
-        bookmarks.map((story) => (
-          <StoryCard
-            key={story._id}
-            story={story}
-            isBookmarked={true}
-            onToggleBookmark={handleToggleBookmark}
-            onDelete={handleDeleteStory}
-          />
-        ))
-      )}
-
-      {toast && <div className="toast">{toast}</div>}
+        {loading ? (
+          <div className="loading">
+            <div className="spinner" />
+            <p>Loading bookmarks...</p>
+          </div>
+        ) : bookmarks.length === 0 ? (
+          <div className="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+            </svg>
+            <p>No bookmarks yet.</p>
+            <p style={{ marginTop: 8, fontSize: 13, color: '#999' }}>
+              Browse stories and click "Save" to bookmark them.
+            </p>
+          </div>
+        ) : (
+          bookmarks.map((story) => (
+            <StoryCard
+              key={story._id}
+              story={story}
+              isBookmarked={true}
+              onToggleBookmark={handleToggleBookmark}
+              onDelete={handleDeleteStory}
+            />
+          ))
+        )}
+        {toast && <div className="toast">{toast}</div>}
       </div>
     </div>
   );

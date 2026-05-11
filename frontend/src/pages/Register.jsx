@@ -43,10 +43,8 @@ const Register = () => {
           <h1 className="auth-title">Create account</h1>
           <p className="auth-subtitle">Join HackerNews Stories</p>
         </div>
-
         <form onSubmit={handleSubmit} className="auth-form">
           {error && <div className="error-message">{error}</div>}
-
           <div className="form-group">
             <label htmlFor="name">Name</label>
             <input
@@ -59,7 +57,6 @@ const Register = () => {
               autoFocus
             />
           </div>
-
           <div className="form-group">
             <label htmlFor="email">Email</label>
             <input
@@ -71,7 +68,6 @@ const Register = () => {
               required
             />
           </div>
-
           <div className="form-group">
             <label htmlFor="password">Password</label>
             <input
@@ -84,12 +80,10 @@ const Register = () => {
               minLength={6}
             />
           </div>
-
           <button type="submit" className="btn-primary" disabled={loading}>
             {loading ? 'Creating account...' : 'Create Account'}
           </button>
         </form>
-
         <p className="auth-footer">
           Already have an account? <Link to="/login">Sign in</Link>
         </p>
